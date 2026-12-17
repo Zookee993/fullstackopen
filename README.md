@@ -6,7 +6,7 @@ sequenceDiagram
 
     browser->>server: POST https://studies.cs.helsinki.fi/exampleapp/new_note
     activate server
-    
+    Note right of browser: The form data contains the note "Fs"
     server-->>browser: 302 redirect to /exampleapp/notes
     deactivate server
 
