@@ -1,4 +1,5 @@
 # fullstackopen
+# 0.4: New note diagram
 ```mermaid
 sequenceDiagram
     participant browser
@@ -31,4 +32,25 @@ sequenceDiagram
     activate server
    server-->>browser: [{ "content": "HTML is easy", ... }, ...,{ "content": "Fs", "date": "2026-12-17T15:50:35.539Z" }]
     deactivate server
+```
+## 0.5: Single page app diagram
+```mermaid
+sequenceDiagram
+    participant browser
+    participant server
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/spa
+    server-->>browser: HTML document
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/main.css
+    server-->>browser: the css file
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/spa.js
+    server-->>browser: the JavaScript file
+
+    Note right of browser: The browser starts executing the JavaScript code
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/data.json
+    server-->>browser: [{ "content": "HTML is easy", "date": "..." },...{"content": "GP","date": "2026-12-17T20:29:15.562Z"}]
+Note right of browser: The browser executes the callback function that renders the notes
 ```
