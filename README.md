@@ -33,7 +33,7 @@ sequenceDiagram
    server-->>browser: [{ "content": "HTML is easy", ... }, ...,{ "content": "Fs", "date": "2026-12-17T15:50:35.539Z" }]
     deactivate server
 ```
-## 0.5: Single page app diagram
+# 0.5: Single page app diagram
 ```mermaid
 sequenceDiagram
     participant browser
@@ -54,3 +54,14 @@ sequenceDiagram
     server-->>browser: [{ "content": "HTML is easy", "date": "..." },...{"content": "GP","date": "2026-12-17T20:29:15.562Z"}]
 Note right of browser: The browser executes the callback function that renders the notes
 ```
+# 0.6: New note in Single page app diagram
+```mermaid
+  sequenceDiagram
+   participant browser
+    participant server
+
+    Note right of browser: JavaScript adds the new note to the page and sends it to the server
+    browser->>server: POST https://studies.cs.helsinki.fi/exampleapp/new_note_spa
+    server-->>browser: 201 Created, {"message":"note created"}
+    Note right of browser: The browser redraws the list of notes without reloading the page
+``` 
